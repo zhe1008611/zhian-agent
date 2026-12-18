@@ -1,0 +1,7 @@
+{
+  "provider": "zhipu",
+  "llm_key": "",
+  "llm_model": "glm-4-flash-250414",
+  "llm_endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "_note": "智谱 GLM-4-Flash（OpenAI 兼容，免费）。填入自己的 Key 后重启服务；留空仍可用检索、练习、批阅、学情。"
+}

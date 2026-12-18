@@ -1,0 +1,17 @@
+Flask>=3.0,<4
+bcrypt>=4,<6
+requests>=2.31,<3
+PyYAML>=6.0,<7        # 本地 DSL 模式：解析 dify-apps 工作流
+
+# Local document parsers. The pymupdf module is available as of 1.24.
+PyMuPDF>=1.24
+python-pptx>=1.0,<2
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+xlrd>=2.0,<3
+
+# OCR runs offline with the ONNX models distributed by RapidOCR.
+Pillow>=10
+numpy>=1.26
+onnxruntime>=1.17,<2
+rapidocr-onnxruntime>=1.2.3,<2

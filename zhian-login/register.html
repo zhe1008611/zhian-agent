@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>注册 · 知安课程智能体</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="assets/theme.css" />
+<link rel="stylesheet" href="assets/auth.css" />
+</head>
+<body>
+
+<div class="scene">
+  <div class="band b1"></div>
+  <div class="band b2"></div>
+  <div class="band b3"></div>
+  <div class="grid"></div>
+  <div class="stars"></div>
+  <div class="horizon"></div>
+  <div class="horizon h2"></div>
+  <div class="globe-wrap"><img class="globe" src="assets/globe.svg" alt="" /></div>
+</div>
+
+<header class="topbar">
+  <button class="back-btn" id="backBtn" type="button" aria-label="返回登录">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 5l-7 7 7 7"/>
+    </svg>
+  </button>
+  <div class="mark"><span>知</span></div>
+  <div class="brand-t">
+    <div class="brand-l1">知安 <em>课程智能体</em></div>
+    <div class="brand-l2">广州航海学院 · 网络空间安全技术</div>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="card">
+
+    <div id="formView">
+      <div class="seg" data-active="student" id="roleSeg" role="tablist" aria-label="身份选择">
+        <div class="seg-thumb"></div>
+        <button type="button" class="seg-item is-active" data-role="student" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
+          </svg>
+          学生
+        </button>
+        <button type="button" class="seg-item" data-role="teacher" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+          教师
+        </button>
+      </div>
+
+      <h1>创建账号</h1>
+      <p class="sub" id="subText">填写信息，加入《网络空间安全技术》课程</p>
+
+      <div class="notice" id="teacherNotice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>
+        </svg>
+        <span>教师账号需课程管理员审核，通过后才能登录教师端（演示环境由陈海老师审核）。</span>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="tabs" id="regTabs">
+          <button type="button" class="tab is-active" data-mode="email">邮箱注册</button>
+          <button type="button" class="tab" data-mode="phone">手机号注册</button>
+        </div>
+
+        <div id="panes">
+          <!-- 邮箱注册 -->
+          <div class="pane is-active" data-pane="email">
+            <div class="field">
+              <div class="field-top"><label for="name1">姓名</label></div>
+              <input id="name1" type="text" placeholder="请输入真实姓名" autocomplete="name" />
+              <div class="err" id="nameErr1">请填写姓名（至少 2 个字）</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="email">邮箱</label></div>
+              <input id="email" type="email" placeholder="m@example.com" autocomplete="email" />
+              <div class="err" id="emailErr">请输入有效的邮箱地址</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="password1">密码</label></div>
+              <div class="input-wrap">
+                <input id="password1" type="password" placeholder="至少 8 位，含字母和数字" autocomplete="new-password" />
+                <button class="eye" type="button" id="eyeBtn1" aria-label="显示密码">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="err" id="passwordErr1">密码至少 8 位，且同时包含字母和数字</div>
+            </div>
+          </div>
+
+          <!-- 手机号注册 -->
+          <div class="pane" data-pane="phone">
+            <div class="field">
+              <div class="field-top"><label for="name2">姓名</label></div>
+              <input id="name2" type="text" placeholder="请输入真实姓名" autocomplete="name" />
+              <div class="err" id="nameErr2">请填写姓名（至少 2 个字）</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="phone">手机号</label></div>
+              <input id="phone" type="tel" placeholder="请输入 11 位手机号" autocomplete="tel" maxlength="11" />
+              <div class="err" id="phoneErr">请输入有效的手机号</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="code">短信验证码</label></div>
+              <div class="code-row">
+                <input id="code" type="text" placeholder="6 位数字" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+                <button type="button" class="btn-code" id="sendCode">获取验证码</button>
+              </div>
+              <div class="err" id="codeErr">请输入 6 位短信验证码</div>
+              <div class="hint">演示环境不发真短信，任意 6 位数字均可通过。</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="password2">密码</label></div>
+              <div class="input-wrap">
+                <input id="password2" type="password" placeholder="至少 8 位，含字母和数字" autocomplete="new-password" />
+                <button class="eye" type="button" id="eyeBtn2" aria-label="显示密码">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="err" id="passwordErr2">密码至少 8 位，且同时包含字母和数字</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-block" id="classBlock" hidden>
+          <div id="studentClass">
+            <div class="field">
+              <div class="field-top"><label for="regTeacherName">任课老师姓名</label></div>
+              <input id="regTeacherName" type="text" placeholder="例如：陈海" autocomplete="off" />
+              <div class="hint">填写后自动列出该老师名下的班级</div>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="regClass">选择班级</label></div>
+              <select id="regClass" class="reg-select">
+                <option value="">先填写任课老师姓名</option>
+              </select>
+              <div class="err" id="regClassErr">请选择你所在的班级</div>
+            </div>
+          </div>
+          <div id="teacherClass" hidden>
+            <div class="field">
+              <div class="field-top"><label for="regClassName">任教班级</label></div>
+              <input id="regClassName" type="text" placeholder="例如：网络空间安全 2303 班" autocomplete="off" />
+              <div class="hint">这个班会自动归属到你的账号下，学生选班时就能看到</div>
+              <div class="err" id="regClassNameErr">请填写任教班级名称</div>
+            </div>
+          </div>
+        </div>
+
+        <label class="agree">
+          <input type="checkbox" id="agree" />
+          <span>我已阅读并同意 <a href="#">《服务条款》</a> 与 <a href="#">《隐私政策》</a></span>
+        </label>
+        <div class="err" id="agreeErr" style="margin:-8px 0 12px;">请先阅读并同意服务条款</div>
+
+        <button class="btn btn-primary" type="submit" id="submitBtn">注册</button>
+
+        <p class="foot">已有账号？<a href="home.html" id="loginLink">返回登录</a></p>
+      </form>
+    </div>
+
+    <!-- 注册结果 -->
+    <div class="done" id="doneView">
+      <div class="done-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12.5 9.5 18 20 6.5"/>
+        </svg>
+      </div>
+      <h2 id="doneTitle">注册成功</h2>
+      <p id="doneText">账号已创建，返回登录页即可使用新账号登录。</p>
+      <button class="btn btn-primary" type="button" id="doneBtn">返回登录</button>
+    </div>
+
+  </section>
+</main>
+
+<div class="bottom">
+  <div><span class="dot"></span>课程服务运行正常</div>
+  <div class="right">仅限本课程师生使用 · 广州航海学院</div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+(function () {
+  var Z = window.ZA, S = window.AuthStore;
+
+  var roleSeg = Z.$('#roleSeg');
+  var subText = Z.$('#subText');
+  var notice  = Z.$('#teacherNotice');
+  var loginLink = Z.$('#loginLink');
+  var mode = 'email';
+
+  /* 班级归属：只有连上课程服务器才需要（也才可能）选班 */
+  var classBlock = Z.$('#classBlock');
+  var studentClass = Z.$('#studentClass');
+  var teacherClass = Z.$('#teacherClass');
+  var regTeacherName = Z.$('#regTeacherName');
+  var regClass = Z.$('#regClass');
+  var regClassName = Z.$('#regClassName');
+  var canPickClass = false;
+  if (window.Backend) {
+    Backend.detect().then(function (on) {
+      canPickClass = !!on;
+      renderRole();
+    }).catch(function () {});
+  }
+
+  function renderRole() {
+    var role = roleSeg.dataset.active;
+    var isTeacher = role === 'teacher';
+    notice.classList.toggle('show', isTeacher);
+    subText.textContent = isTeacher
+      ? '填写真实信息与任教班级，提交后由课程管理员审核'
+      : '填写信息，选择任课老师与班级，加入课程';
+    loginLink.href = 'home.html?role=' + role;
+    classBlock.hidden = !canPickClass;
+    studentClass.hidden = isTeacher;
+    teacherClass.hidden = !isTeacher;
+  }
+
+  Z.initRoleSwitch(roleSeg, renderRole);
+  Z.initTabs(Z.$('#regTabs'), Z.$('#panes'), function (n) { mode = n; });
+
+  /* 返回登录：能回退就回退（保留用户原有浏览历史），否则直接替换为登录页 */
+  function goLogin() {
+    var cameFromHome = false;
+    try { cameFromHome = document.referrer.indexOf('home.html') >= 0; } catch (e) {}
+    if (cameFromHome && history.length > 1) history.back();
+    else location.replace('home.html');
+  }
+  Z.$('#backBtn').addEventListener('click', goLogin);
+  Z.togglePassword(Z.$('#eyeBtn1'), Z.$('#password1'));
+  Z.togglePassword(Z.$('#eyeBtn2'), Z.$('#password2'));
+
+  // 从登录页带过来的身份
+  var preRole = Z.query('role');
+  if (preRole === 'teacher' || preRole === 'student') {
+    Z.$$('.seg-item', roleSeg).forEach(function (b) {
+      var on = b.dataset.role === preRole;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    roleSeg.dataset.active = preRole;
+  }
+  renderRole();
+
+  function pwdOk(v) { return v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v); }
+
+  /* 填老师姓名 → 自动列出该老师名下班级 */
+  var regTimer = null;
+  regTeacherName.addEventListener('input', function () {
+    clearTimeout(regTimer);
+    var kw = regTeacherName.value.trim();
+    if (!kw) {
+      regClass.innerHTML = '<option value="">先填写任课老师姓名</option>';
+      return;
+    }
+    if (!canPickClass) return;
+    regClass.innerHTML = '<option value="">查询中…</option>';
+    regTimer = setTimeout(function () {
+      Backend.get('/class/search?teacher=' + encodeURIComponent(kw)).then(function (res) {
+        var list = res.items || [];
+        regClass.innerHTML = list.length
+          ? list.map(function (c) {
+              return '<option value="' + c.id + '">' + c.name +
+                (c.teacher_name ? ' · ' + c.teacher_name + '老师' : '') + '</option>';
+            }).join('')
+          : '<option value="">没有找到班级，请核对姓名</option>';
+      }).catch(function () {
+        regClass.innerHTML = '<option value="">查询失败，请稍后重试</option>';
+      });
+    }, 350);
+  });
+
+  Z.$('#sendCode').addEventListener('click', function () {
+    var btn = this;
+    var phone = Z.$('#phone');
+    if (!Z.isPhone(phone.value)) {
+      Z.setError(phone, Z.$('#phoneErr'), true, '请先填写有效的手机号');
+      phone.focus();
+      return;
+    }
+    Z.setError(phone, Z.$('#phoneErr'), false);
+    btn.disabled = true;
+
+    if (!window.AuthProvider) {
+      Z.startCountdown(btn, 60);
+      Z.toast('演示环境：验证码为任意 6 位数字', 'ok');
+      return;
+    }
+    AuthProvider.sendSmsCode(phone.value.trim())
+      .then(function (res) {
+        Z.startCountdown(btn, (res && res.cooldown) || 60);
+        Z.toast(
+          res && res.code ? ('演示验证码：' + res.code) : '验证码已发送（演示环境：任意 6 位数字）',
+          'ok'
+        );
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        Z.toast(err.message, 'err');
+      });
+  });
+
+  var form = Z.$('#registerForm');
+  var submitBtn = Z.$('#submitBtn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var role = roleSeg.dataset.active;
+    var payload = { role: role };
+
+    if (mode === 'email') {
+      var name = Z.$('#name1'), email = Z.$('#email'), pwd = Z.$('#password1');
+      var ok = true;
+      if (name.value.trim().length < 2) { Z.setError(name, Z.$('#nameErr1'), true); ok = false; } else Z.setError(name, Z.$('#nameErr1'), false);
+      if (!Z.isEmail(email.value)) { Z.setError(email, Z.$('#emailErr'), true); ok = false; } else Z.setError(email, Z.$('#emailErr'), false);
+      if (!pwdOk(pwd.value)) { Z.setError(pwd, Z.$('#passwordErr1'), true); ok = false; } else Z.setError(pwd, Z.$('#passwordErr1'), false);
+      if (!ok) return;
+      payload.name = name.value; payload.email = email.value; payload.password = pwd.value;
+    } else {
+      var name2 = Z.$('#name2'), phone = Z.$('#phone'), code = Z.$('#code'), pwd2 = Z.$('#password2');
+      var ok2 = true;
+      if (name2.value.trim().length < 2) { Z.setError(name2, Z.$('#nameErr2'), true); ok2 = false; } else Z.setError(name2, Z.$('#nameErr2'), false);
+      if (!Z.isPhone(phone.value)) { Z.setError(phone, Z.$('#phoneErr'), true); ok2 = false; } else Z.setError(phone, Z.$('#phoneErr'), false);
+      if (!/^\d{6}$/.test(code.value)) { Z.setError(code, Z.$('#codeErr'), true); ok2 = false; } else Z.setError(code, Z.$('#codeErr'), false);
+      if (!pwdOk(pwd2.value)) { Z.setError(pwd2, Z.$('#passwordErr2'), true); ok2 = false; } else Z.setError(pwd2, Z.$('#passwordErr2'), false);
+      if (!ok2) return;
+      payload.name = name2.value; payload.phone = phone.value; payload.password = pwd2.value; payload.code = code.value;
+    }
+
+    var agree = Z.$('#agree');
+    if (!agree.checked) {
+      Z.$('#agreeErr').classList.add('show');
+      Z.toast('请先阅读并同意服务条款', 'err');
+      return;
+    }
+    Z.$('#agreeErr').classList.remove('show');
+
+    // 选班是加入课程的必经一步（后端在线时）
+    if (canPickClass) {
+      if (role === 'student') {
+        if (!regClass.value) {
+          Z.setError(regClass, Z.$('#regClassErr'), true, '请选择你所在的班级');
+          Z.toast('请先填任课老师姓名并选择班级', 'err');
+          regTeacherName.focus();
+          return;
+        }
+        Z.setError(regClass, Z.$('#regClassErr'), false);
+        payload.class_id = Number(regClass.value);
+      } else {
+        if (regClassName.value.trim().length < 2) {
+          Z.setError(regClassName, Z.$('#regClassNameErr'), true);
+          Z.toast('请填写任教班级名称', 'err');
+          regClassName.focus();
+          return;
+        }
+        Z.setError(regClassName, Z.$('#regClassNameErr'), false);
+        payload.class_name = regClassName.value.trim();
+      }
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '提交中…';
+
+    S.ready.then(function () {
+      return S.register(payload);
+    })
+      .then(function (user) {
+        var isTeacher = user.role === 'teacher';
+        var target = 'home.html?role=' + user.role
+          + '&email=' + encodeURIComponent(user.email || user.phone)
+          + (isTeacher ? '&pending=1' : '&welcome=1');
+
+        Z.$('#formView').hidden = true;
+        Z.$('#doneView').classList.add('show');
+        var clsName = (user.class && user.class.name) || '';
+        Z.$('#doneTitle').textContent = isTeacher ? '注册已提交' : '注册成功';
+        Z.$('#doneText').textContent = isTeacher
+          ? ('申请已提交，课程管理员审核通过后即可登录教师端。' +
+             (clsName ? '「' + clsName + '」已归属到你的账号。' : ''))
+          : (clsName
+              ? ('账号已创建，已加入「' + clsName + '」。返回登录页即可登录。')
+              : '账号已创建，返回登录页即可使用新账号登录。');
+        Z.$('#doneBtn').onclick = function () { location.href = target; };
+        Z.$('#doneBtn').textContent = isTeacher ? '返回登录' : '去登录';
+
+        // 学生注册直接带上预填信息回登录页
+        if (!isTeacher) Z.$('#doneBtn').onclick = function () { location.href = target; };
+      })
+      .catch(function (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '注册';
+        Z.toast(err.message, 'err');
+      });
+  });
+})();
+</script>
+</body>
+</html>

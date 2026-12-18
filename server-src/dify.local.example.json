@@ -1,0 +1,42 @@
+{
+  "base_url": "http://127.0.0.1/v1",
+  "connect_timeout_seconds": 10,
+  "read_timeout_seconds": 240,
+  "apps": {
+    "manager": {
+      "name": "课程总管",
+      "api_key": ""
+    },
+    "teacher": {
+      "name": "课程智能体-教",
+      "api_key": ""
+    },
+    "learn": {
+      "name": "课程智能体-学",
+      "api_key": "",
+      "quick_mode": false
+    },
+    "qa": {
+      "name": "课程智能体-问",
+      "api_key": ""
+    },
+    "practice": {
+      "name": "课程智能体-练",
+      "api_key": "",
+      "quick_mode": false
+    },
+    "test": {
+      "name": "课程智能体-测",
+      "api_key": ""
+    },
+    "lab": {
+      "name": "课程智能体-操",
+      "api_key": ""
+    },
+    "evaluate": {
+      "name": "课程智能体-评",
+      "api_key": ""
+    }
+  },
+  "compose_dir": ""
+}

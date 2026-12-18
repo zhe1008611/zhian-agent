@@ -1,0 +1,10 @@
+{
+  "base_url": "http://127.0.0.1/v1",
+  "dataset_id": "",
+  "dataset_api_key": "",
+  "allow_dify_writes": false,
+  "request_timeout_seconds": 30,
+  "segment_refresh_seconds": 60,
+  "max_upload_mib": 14,
+  "allow_remote_host": false
+}

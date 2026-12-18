@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>知安 · 课程智能体</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="assets/theme.css" />
+<link rel="stylesheet" href="assets/auth.css" />
+<link rel="stylesheet" href="assets/home.css" />
+<link rel="stylesheet" href="assets/workspace.css" />
+</head>
+<body class="home">
+
+<div class="scene">
+  <div class="band b1"></div>
+  <div class="band b2"></div>
+  <div class="band b3"></div>
+  <div class="grid"></div>
+  <div class="stars"></div>
+  <div class="horizon"></div>
+  <div class="horizon h2"></div>
+  <div class="globe-wrap"><img class="globe" src="assets/globe.svg" alt="" /></div>
+</div>
+
+<header class="topbar home-bar">
+  <button class="icon-btn" id="backBtn" type="button" aria-label="返回上一级" title="返回" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 5l-7 7 7 7"/>
+    </svg>
+  </button>
+  <div class="mark"><span>知</span></div>
+  <div class="brand-t">
+    <div class="brand-l1">知安 <em>课程智能体</em><span class="role-tag" id="roleTag">学生端</span></div>
+    <div class="brand-l2">广州航海学院 · 网络空间安全技术</div>
+  </div>
+
+  <div class="bar-right">
+    <div class="model-switch" id="modelSwitch" hidden title="切换对话模型">
+      <span class="ms-dot"></span>
+      <select id="modelSelect" aria-label="选择对话模型"></select>
+    </div>
+    <button class="icon-btn" id="newChatBtn" type="button" aria-label="新对话" title="新对话" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="assetsBtn" type="button" aria-label="课程资料" title="课程资料" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5V6a2 2 0 0 1 2-2h13v13.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19v4.5H6.5A2.5 2.5 0 0 1 4 19.5Z"/><path d="M8 8h7"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="historyBtn" type="button" aria-label="查看聊天记录" title="聊天记录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.2 12a8.8 8.8 0 1 0 2.6-6.3"/><path d="M3 4.2V8h3.8"/><path d="M12 7.6V12l3 1.8"/>
+      </svg>
+    </button>
+    <div class="user-wrap" id="userWrap">
+      <button class="avatar" id="userBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+        <span id="userInitial">林</span>
+      </button>
+      <div class="user-menu" id="userMenu" role="menu" hidden>
+        <div class="um-head">
+          <strong id="umName">林小舟</strong>
+          <span id="umRole">学生 · 网络空间安全技术</span>
+          <span class="um-class" id="umClass" hidden></span>
+        </div>
+        <button class="um-item" type="button" role="menuitem" data-act="history">聊天记录</button>
+        <button class="um-item" type="button" role="menuitem" data-act="admin" id="umAdmin" hidden>教师注册审核</button>
+        <button class="um-item" type="button" role="menuitem" data-act="switch">切换身份（演示）</button>
+        <button class="um-item danger" type="button" role="menuitem" data-act="logout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 登录视图（未登录时显示） ============ -->
+<main class="stage" id="loginView" hidden>
+  <section class="card">
+    <div class="mascot">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="botBodyA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4f8ff"/><stop offset="100%" stop-color="#c2d3ef"/>
+          </linearGradient>
+          <linearGradient id="botFaceA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a3a5c"/><stop offset="100%" stop-color="#16223a"/>
+          </linearGradient>
+        </defs>
+        <line x1="60" y1="26" x2="60" y2="14" stroke="#bcd2f5" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="60" cy="11" r="4.2" fill="#8fb8ff"/>
+        <circle cx="60" cy="11" r="7" fill="#8fb8ff" opacity=".25"/>
+        <rect x="12" y="52" width="9" height="22" rx="4.5" fill="#9fb6d8"/>
+        <rect x="99" y="52" width="9" height="22" rx="4.5" fill="#9fb6d8"/>
+        <rect x="21" y="28" width="78" height="64" rx="24" fill="url(#botBodyA)"/>
+        <rect x="30" y="40" width="60" height="38" rx="16" fill="url(#botFaceA)"/>
+        <circle cx="49" cy="58" r="5.4" fill="#9fc6ff"/>
+        <circle cx="71" cy="58" r="5.4" fill="#9fc6ff"/>
+        <circle cx="50.6" cy="56" r="1.8" fill="#ffffff"/>
+        <circle cx="72.6" cy="56" r="1.8" fill="#ffffff"/>
+        <path d="M54 68 q6 5 12 0" stroke="#9fc6ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="38" cy="68" rx="5" ry="3.4" fill="#ffb3c8" opacity=".55"/>
+        <ellipse cx="82" cy="68" rx="5" ry="3.4" fill="#ffb3c8" opacity=".55"/>
+        <rect x="34" y="92" width="52" height="16" rx="8" fill="#cddcf3" opacity=".9"/>
+      </svg>
+    </div>
+
+    <div class="seg" data-active="student" id="roleSeg" role="tablist" aria-label="身份选择">
+      <div class="seg-thumb"></div>
+      <button type="button" class="seg-item is-active" data-role="student" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
+        </svg>
+        学生
+      </button>
+      <button type="button" class="seg-item" data-role="teacher" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+        教师
+      </button>
+    </div>
+
+    <h1>登录知安</h1>
+    <p class="sub" id="subText">输入邮箱，登录后继续学习与实验</p>
+
+    <form id="loginForm" novalidate>
+      <div class="tabs" id="loginTabs">
+        <button type="button" class="tab is-active" data-mode="email">邮箱登录</button>
+        <button type="button" class="tab" data-mode="phone">手机号登录</button>
+      </div>
+
+      <div id="panes">
+        <!-- 邮箱登录 -->
+        <div class="pane is-active" data-pane="email">
+          <div class="field">
+            <div class="field-top"><label for="email">邮箱</label></div>
+            <input id="email" type="email" placeholder="m@example.com" autocomplete="username" />
+            <div class="err" id="emailErr">请输入有效的邮箱地址</div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="password">密码</label>
+              <a class="link-mini" href="#" id="forgotLink">忘记密码？</a>
+            </div>
+            <div class="input-wrap">
+              <input id="password" type="password" placeholder="请输入密码" autocomplete="current-password" />
+              <button class="eye" type="button" id="eyeBtn1" aria-label="显示密码">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+            <div class="err" id="passwordErr">密码不能为空</div>
+          </div>
+        </div>
+
+        <!-- 手机号登录 -->
+        <div class="pane" data-pane="phone">
+          <div class="field">
+            <div class="field-top"><label for="phone">手机号</label></div>
+            <input id="phone" type="tel" placeholder="请输入 11 位手机号" autocomplete="tel" maxlength="11" />
+            <div class="err" id="phoneErr">请输入有效的手机号</div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="code">短信验证码</label></div>
+            <div class="code-row">
+              <input id="code" type="text" placeholder="6 位数字" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              <button type="button" class="btn-code" id="sendCode">获取验证码</button>
+            </div>
+            <div class="err" id="codeErr">请输入 6 位短信验证码</div>
+            <div class="hint">演示环境不发真短信，任意 6 位数字均可通过。</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="submitBtn">登录</button>
+
+      <div class="divider">其他登录方式</div>
+
+      <button class="btn btn-ghost btn-wechat" type="button" data-open-wechat>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.1 3C5.1 3 1.9 5.7 1.9 9c0 1.9 1 3.5 2.7 4.6l-.7 2.1 2.4-1.2c.8.2 1.8.4 2.8.4h.5a5.4 5.4 0 0 1-.2-1.4c0-3.1 3-5.6 6.7-5.6h.6C15.9 5.1 12.8 3 9.1 3Zm-2.6 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+          <path d="M16.4 8.9c-3.3 0-6 2.2-6 4.9s2.7 4.9 6 4.9c.7 0 1.4-.1 2-.3l2 1-.6-1.7c1.5-.9 2.5-2.3 2.5-3.9 0-2.7-2.7-4.9-5.9-4.9Zm-2.1 2.7a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Zm4.2 0a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/>
+        </svg>
+        微信登录
+      </button>
+
+      <p class="foot">还没有账号？<a href="register.html" id="registerLink">立即注册</a></p>
+
+      <p class="demo-hint" id="demoHint" hidden>
+        演示账号：<a href="#" data-demo="student">学生</a> · <a href="#" data-demo="teacher">教师</a>（点击自动填入）
+      </p>
+    </form>
+  </section>
+</main>
+
+<!-- ============ 主界面视图（登录后显示） ============ -->
+<main class="home-main" id="mainView" hidden>
+  <div class="hero" id="hero">
+    <div class="mascot-lg">
+    <div class="mascot-glow"></div>
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6faff"/><stop offset="100%" stop-color="#bccfef"/>
+        </linearGradient>
+        <linearGradient id="botFace" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c3d61"/><stop offset="100%" stop-color="#16223a"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="26" x2="60" y2="14" stroke="#bcd2f5" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="60" cy="11" r="4.2" fill="#8fb8ff"/>
+      <circle cx="60" cy="11" r="8" fill="#8fb8ff" opacity=".22"/>
+      <rect x="12" y="52" width="9" height="22" rx="4.5" fill="#9fb6d8"/>
+      <rect x="99" y="52" width="9" height="22" rx="4.5" fill="#9fb6d8"/>
+      <rect x="21" y="28" width="78" height="64" rx="24" fill="url(#botBody)"/>
+      <rect x="30" y="40" width="60" height="38" rx="16" fill="url(#botFace)"/>
+      <circle cx="49" cy="58" r="5.4" fill="#9fc6ff"/>
+      <circle cx="71" cy="58" r="5.4" fill="#9fc6ff"/>
+      <circle cx="50.6" cy="56" r="1.8" fill="#ffffff"/>
+      <circle cx="72.6" cy="56" r="1.8" fill="#ffffff"/>
+      <path d="M54 68 q6 5 12 0" stroke="#9fc6ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="38" cy="68" rx="5" ry="3.4" fill="#ffb3c8" opacity=".5"/>
+      <ellipse cx="82" cy="68" rx="5" ry="3.4" fill="#ffb3c8" opacity=".5"/>
+      <rect x="34" y="92" width="52" height="16" rx="8" fill="#cddcf3" opacity=".85"/>
+    </svg>
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v18M3 12h18" stroke="#9dc0ff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+      <path d="M12 5.5 13.4 10.6 18.5 12 13.4 13.4 12 18.5 10.6 13.4 5.5 12 10.6 10.6Z" fill="#cfe2ff"/>
+    </svg>
+    </div>
+
+  <h1 class="hello" id="hello">你好，我是知安。</h1>
+  <p class="hello-sub" id="helloSub">学懂一个知识点，理清一个疑问，完成一次真实的安全实验。</p>
+  </div><!-- /hero -->
+
+  <!-- 对话消息流（发送第一条消息后显示） -->
+  <div class="chat-list" id="chatList" hidden aria-live="polite"></div>
+
+  <div class="composer" id="composer">
+    <textarea id="input" rows="1" placeholder="想学什么，或者想做什么实验？"></textarea>
+    <div class="composer-foot">
+      <span class="tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 4.5 13.2 9 17.7 10.2 13.2 11.4 12 15.9 10.8 11.4 6.3 10.2 10.8 9Z"/><path d="M17.5 15.5l.6 2 2 .6-2 .6-.6 2-.6-2-2-.6 2-.6Z"/>
+        </svg>
+        <span id="tipText">基于本课程资料，陪你一起探索</span>
+      </span>
+      <button class="send" id="sendBtn" type="button" disabled aria-label="发送">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V6"/><path d="M6 11.5 12 5.5l6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="chips" id="chips"></div>
+</main>
+
+<div class="home-foot">
+  <div><span class="dot"></span><span id="footText">课程服务运行正常</span></div>
+  <div class="right" id="footRight">广州航海学院 · 网络空间安全技术</div>
+</div>
+
+<!-- ============ 任务工作区（按需展开，覆盖交流区） ============ -->
+<section class="ws" id="wsView" hidden aria-label="任务工作区">
+  <div class="ws-sub">
+    <button class="ws-back" type="button" id="wsBack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.5 6 9 12l5.5 6"/>
+      </svg>
+      <span>回到对话</span>
+    </button>
+    <div class="ws-crumb">
+      <span class="ws-agent" id="wsAgent">学习辅导</span>
+      <span class="ws-sep" aria-hidden="true">·</span>
+      <span class="ws-taskname" id="wsTaskName">作答工作区</span>
+    </div>
+    <button class="ws-new" type="button" id="wsNew">+ 新的任务</button>
+  </div>
+
+  <div class="ws-body">
+    <div class="ws-main">
+      <div class="ws-head">
+        <div class="ws-head-l">
+          <span class="ws-tag" id="wsTag">自主练习</span>
+          <h1 class="ws-title" id="wsTitle">练习</h1>
+        </div>
+        <div class="ws-head-r" id="wsStatus"></div>
+      </div>
+      <div class="ws-scroll" id="wsContent"></div>
+    </div>
+
+    <aside class="ws-side" id="wsSide" aria-label="知安助手">
+      <header class="ws-side-hd">
+        <div class="ws-bot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1"/>
+            <circle cx="9.4" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13" r="1.1" fill="currentColor" stroke="none"/>
+            <path d="M9.5 16.2h5"/>
+          </svg>
+        </div>
+        <div class="ws-side-t">
+          <strong>知安</strong>
+          <span id="wsSideRole">学习辅导</span>
+        </div>
+        <div class="ws-side-acts">
+          <button class="ws-ico" id="wsPin" type="button" aria-label="固定助手" title="固定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 4h6l-1 5 4 3H6l4-3-1-5Z"/><path d="M12 15v5"/>
+            </svg>
+          </button>
+          <button class="ws-ico" id="wsCollapse" type="button" aria-label="收起助手" title="收起">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="ws-side-body" id="wsSideBody" aria-live="polite"></div>
+      <div class="ws-side-foot">
+        <textarea id="wsInput" rows="1" placeholder="有问题，随时问知安…"></textarea>
+        <button class="ws-send" id="wsSend" type="button" aria-label="发送" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V6"/><path d="M6 11.5 12 5.5l6 6"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 助手收起后的悬浮球 -->
+<button class="ws-ball" id="wsBall" type="button" hidden aria-label="展开知安助手">
+  <span>知</span>
+</button>
+
+<!-- ============ 微信扫码弹窗 ============ -->
+<div class="modal" id="wechatModal" aria-hidden="true">
+  <div class="modal-mask" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="微信扫码登录">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+    <h3 class="modal-title">微信扫码登录</h3>
+    <p class="modal-sub">使用微信扫一扫，确认后即可进入</p>
+    <div class="qr-wrap">
+      <canvas id="qrCanvas" width="200" height="200"></canvas>
+      <div class="qr-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#1AAD19">
+          <path d="M9.1 3C5.1 3 1.9 5.7 1.9 9c0 1.9 1 3.5 2.7 4.6l-.7 2.1 2.4-1.2c.8.2 1.8.4 2.8.4h.5a5.4 5.4 0 0 1-.2-1.4c0-3.1 3-5.6 6.7-5.6h.6C15.9 5.1 12.8 3 9.1 3Zm-2.6 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+          <path d="M16.4 8.9c-3.3 0-6 2.2-6 4.9s2.7 4.9 6 4.9c.7 0 1.4-.1 2-.3l2 1-.6-1.7c1.5-.9 2.5-2.3 2.5-3.9 0-2.7-2.7-4.9-5.9-4.9Zm-2.1 2.7a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Zm4.2 0a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/>
+        </svg>
+      </div>
+      <div class="qr-mask">
+        <span>二维码已过期</span>
+        <button type="button" class="qr-refresh">点击刷新</button>
+      </div>
+    </div>
+    <p class="modal-note">演示二维码 · 正式版由服务端下发，120 秒内有效</p>
+    <div class="modal-brand">登录即表示同意《服务条款》与《隐私政策》</div>
+  </div>
+</div>
+
+<!-- ============ 聊天记录抽屉 ============ -->
+<div class="drawer" id="historyDrawer" aria-hidden="true">
+  <div class="drawer-mask" data-close-drawer></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="聊天记录">
+    <header class="dr-head">
+      <div class="dr-title">
+        <h2>聊天记录</h2>
+        <p id="drSub">共 0 条</p>
+      </div>
+      <button class="dr-edit" id="drEdit" type="button">管理</button>
+      <button class="dr-close" type="button" data-close-drawer aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="dr-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>
+      </svg>
+      <input id="drSearch" type="search" placeholder="搜索标题、内容或智能体…" autocomplete="off" />
+      <button class="dr-clear" id="drClear" type="button" hidden aria-label="清除搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dr-filters" id="drFilters"></div>
+    <div class="dr-bulk" id="drBulk" hidden>
+      <label class="dr-all"><input type="checkbox" id="drAll" /><span>全选</span></label>
+      <span class="dr-selinfo" id="drSelInfo">已选 0 条</span>
+      <button class="dr-del" id="drDel" type="button">删除</button>
+    </div>
+    <div class="dr-list" id="drList"></div>
+  </aside>
+</div>
+
+<!-- ============ 课程资料抽屉（仅连接课程服务器后出现） ============ -->
+<div class="drawer" id="assetsDrawer" aria-hidden="true">
+  <div class="drawer-mask" data-close-assets></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="课程资料">
+    <header class="dr-head">
+      <div class="dr-title">
+        <h2>课程资料</h2>
+        <p id="asSub">正在读取…</p>
+      </div>
+      <button class="dr-up" id="asUpload" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V5"/><path d="M6.5 10.5 12 5l5.5 5.5"/><path d="M5 19h14"/>
+        </svg>
+        <span>上传资料</span>
+      </button>
+      <button class="dr-close" type="button" data-close-assets aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </header>
+    <div class="dr-list as-list" id="asList"></div>
+    <footer class="as-foot">
+      <span>资料由课程服务器统一管理 · 题库已入库，可在对话中出题练习</span>
+      <button class="as-mng" id="asManage" type="button" hidden>资料库管理 · 章节 / 重建索引</button>
+    </footer>
+  </aside>
+</div>
+
+<!-- ============ 选择班级（学生首次登录/未归属班级时） ============ -->
+<div class="cl-gate" id="classGate" hidden>
+  <div class="cl-box" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <span class="cl-badge">还差一步</span>
+    <h2 id="clTitle">选择你的班级</h2>
+    <p class="cl-sub">作业、学情和班级答疑都按班级归属。先填任课老师姓名，再选你所在的班级。</p>
+    <div class="field">
+      <div class="field-top"><label for="clTeacher">任课老师姓名</label></div>
+      <input id="clTeacher" type="text" placeholder="例如：陈海" autocomplete="off" />
+      <div class="hint">输入后自动列出该老师名下的班级</div>
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="clClass">班级</label></div>
+      <select id="clClass" class="cl-select">
+        <option value="">先填写老师姓名</option>
+      </select>
+      <div class="hint" id="clHint">没有你的班级？请核对老师姓名，或联系老师开通</div>
+    </div>
+    <div class="cl-msg" id="clMsg" hidden></div>
+    <button class="btn btn-primary cl-go" type="button" id="clGo">加入班级，进入课程</button>
+    <button class="cl-out" type="button" id="clOut">不是我，换账号登录</button>
+  </div>
+</div>
+
+<script src="assets/config.js?v=20261216-speed1"></script>
+<script src="assets/store.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/gate.js"></script>
+<script src="assets/home.js?v=20261216-speed1"></script>
+<script src="assets/workspace.js"></script>
+<script>ZAGate.boot();</script>
+</body>
+</html>
